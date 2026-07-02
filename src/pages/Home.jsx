@@ -188,24 +188,36 @@ export default function Home() {
             <h3 style={{ marginTop: 0 }}>
               📅 Próximo Turno
             </h3>
-{proximoTurno.cabina && (
-  <p><strong>🎛 Cabina:</strong> {proximoTurno.cabina}</p>
-)}
+{proximoTurno ? (
+  <>
+    <p><strong>Fecha:</strong> {proximoTurno.fecha}</p>
 
-{proximoTurno.cabinaCulto && (
-  <p><strong>🎛 Cabina Culto:</strong> {proximoTurno.cabinaCulto}</p>
-)}
+    <p><strong>Día:</strong> {proximoTurno.dia}</p>
 
-{proximoTurno.cabinaDevocional && (
-  <p><strong>🎛 Cabina Devocional:</strong> {proximoTurno.cabinaDevocional}</p>
-)}
+    <hr />
 
-{proximoTurno.transmision && (
-  <p><strong>🎥 Transmisión:</strong> {proximoTurno.transmision}</p>
-)}
+    {proximoTurno.cabina && (
+      <p><strong>🎛 Cabina:</strong> {proximoTurno.cabina}</p>
+    )}
 
-{proximoTurno.fotos && (
-  <p><strong>📷 Fotos:</strong> {proximoTurno.fotos}</p>
+    {proximoTurno.cabinaCulto && (
+      <p><strong>🎛 Cabina Culto:</strong> {proximoTurno.cabinaCulto}</p>
+    )}
+
+    {proximoTurno.cabinaDevocional && (
+      <p><strong>🎛 Cabina Devocional:</strong> {proximoTurno.cabinaDevocional}</p>
+    )}
+
+    {proximoTurno.transmision && (
+      <p><strong>🎥 Transmisión:</strong> {proximoTurno.transmision}</p>
+    )}
+
+    {proximoTurno.fotos && (
+      <p><strong>📷 Fotos:</strong> {proximoTurno.fotos}</p>
+    )}
+  </>
+) : (
+  <p>No existen turnos registrados.</p>
 )}
           </div>
 
