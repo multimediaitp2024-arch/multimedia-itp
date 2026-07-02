@@ -46,9 +46,8 @@ function Inicio() {
       return fecha > hoy;
     });
   }
-console.log("Hoy:", hoy);
-console.log("Lista Turnos:", lista);
-console.log("Turno encontrado:", turnoHoy);
+console.log(JSON.stringify(turnoHoy, null, 2));
+console.log(JSON.stringify(cultoHoy, null, 2));
   setCulto(cultoHoy || null);
 };
 
@@ -78,9 +77,8 @@ const cargarTurno = async () => {
       return fecha > hoy;
     });
   }
-console.log("Hoy:", hoy);
-console.log("Lista Turnos:", lista);
-console.log("Turno encontrado:", turnoHoy);
+console.log(JSON.stringify(turnoHoy, null, 2));
+console.log(JSON.stringify(cultoHoy, null, 2));
   setTurno(turnoHoy || null);
 };
 
