@@ -31,7 +31,7 @@ function Inicio() {
   lista.sort((a, b) => a.fecha.localeCompare(b.fecha));
 
   const hoy = new Date();
-  hoy.setHours(0, 0, 0, 0);
+  new Date().toLocaleDateString("en-CA") + "T00:00:00"
 
   let cultoHoy = lista.find((c) => {
     const fecha = new Date(c.fecha + "T00:00:00");
@@ -46,7 +46,9 @@ function Inicio() {
       return fecha > hoy;
     });
   }
-
+console.log("Hoy:", hoy);
+console.log("Lista Turnos:", lista);
+console.log("Turno encontrado:", turnoHoy);
   setCulto(cultoHoy || null);
 };
 
@@ -61,7 +63,7 @@ const cargarTurno = async () => {
   lista.sort((a, b) => a.fecha.localeCompare(b.fecha));
 
   const hoy = new Date();
-  hoy.setHours(0, 0, 0, 0);
+  new Date().toLocaleDateString("en-CA") + "T00:00:00"
 
   let turnoHoy = lista.find((t) => {
     const fecha = new Date(t.fecha + "T00:00:00");
@@ -76,7 +78,9 @@ const cargarTurno = async () => {
       return fecha > hoy;
     });
   }
-
+console.log("Hoy:", hoy);
+console.log("Lista Turnos:", lista);
+console.log("Turno encontrado:", turnoHoy);
   setTurno(turnoHoy || null);
 };
 
