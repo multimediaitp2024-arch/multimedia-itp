@@ -20,49 +20,69 @@ export default function Home() {
   const [proximoTurno, setProximoTurno] = useState(null);
   const [proximoCulto, setProximoCulto] = useState(null);
 
-  useEffect(() => {
+ useEffect(() => {
   async function cargarDatos() {
     try {
-      // ===== TURNOS =====
-      const turnosSnap = await getDocs(collection(db, "Turnos"));
 
-      console.log("Cantidad turnos:", turnosSnap.size);
+      // ================= TURNOS =================
+
+      const turnosSnap = await getDocs(collection(db, "Turnos"));
 
       const turnos = turnosSnap.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
       }));
 
-      console.log("Turnos:", turnos);
-
       turnos.sort((a, b) => a.fecha.localeCompare(b.fecha));
 
-      if (turnos.length > 0) {
-        console.log("Próximo turno:", turnos[0]);
-        setProximoTurno(turnos[0]);
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+
+      let turno = turnos.find((t) => {
+        const fecha = new Date(t.fecha + "T00:00:00");
+        fecha.setHours(0, 0, 0, 0);
+        return fecha.getTime() === hoy.getTime();
+      });
+
+      if (!turno) {
+        turno = turnos.find((t) => {
+          const fecha = new Date(t.fecha + "T00:00:00");
+          fecha.setHours(0, 0, 0, 0);
+          return fecha > hoy;
+        });
       }
 
-      // ===== CULTOS =====
-      const cultosSnap = await getDocs(collection(db, "Cultos"));
+      setProximoTurno(turno || null);
 
-      console.log("Cantidad cultos:", cultosSnap.size);
+      // ================= CULTOS =================
+
+      const cultosSnap = await getDocs(collection(db, "Cultos"));
 
       const cultos = cultosSnap.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
       }));
 
-      console.log("Cultos:", cultos);
-
       cultos.sort((a, b) => a.fecha.localeCompare(b.fecha));
 
-      if (cultos.length > 0) {
-        console.log("Próximo culto:", cultos[0]);
-        setProximoCulto(cultos[0]);
+      let culto = cultos.find((c) => {
+        const fecha = new Date(c.fecha + "T00:00:00");
+        fecha.setHours(0, 0, 0, 0);
+        return fecha.getTime() === hoy.getTime();
+      });
+
+      if (!culto) {
+        culto = cultos.find((c) => {
+          const fecha = new Date(c.fecha + "T00:00:00");
+          fecha.setHours(0, 0, 0, 0);
+          return fecha > hoy;
+        });
       }
 
+      setProximoCulto(culto || null);
+
     } catch (error) {
-      console.error("ERROR FIREBASE:", error);
+      console.error(error);
     }
   }
 
@@ -168,18 +188,24 @@ export default function Home() {
             <h3 style={{ marginTop: 0 }}>
               📅 Próximo Turno
             </h3>
+{proximoTurno.cabina && (
+  <p><strong>🎛 Cabina:</strong> {proximoTurno.cabina}</p>
+)}
 
-            {proximoTurno ? (
-  <>
-    <p><strong>Fecha:</strong> {proximoTurno.fecha}</p>
-    <p><strong>Día:</strong> {proximoTurno.dia}</p>
-    <hr />
-    <p><strong>🎛 Cabina:</strong> {proximoTurno.cabina}</p>
-    <p><strong>📷 Fotos:</strong> {proximoTurno.fotos}</p>
-    <p><strong>🎥 Transmisión:</strong> {proximoTurno.transmision}</p>
-  </>
-) : (
-  <p>No existen turnos registrados.</p>
+{proximoTurno.cabinaCulto && (
+  <p><strong>🎛 Cabina Culto:</strong> {proximoTurno.cabinaCulto}</p>
+)}
+
+{proximoTurno.cabinaDevocional && (
+  <p><strong>🎛 Cabina Devocional:</strong> {proximoTurno.cabinaDevocional}</p>
+)}
+
+{proximoTurno.transmision && (
+  <p><strong>🎥 Transmisión:</strong> {proximoTurno.transmision}</p>
+)}
+
+{proximoTurno.fotos && (
+  <p><strong>📷 Fotos:</strong> {proximoTurno.fotos}</p>
 )}
           </div>
 
