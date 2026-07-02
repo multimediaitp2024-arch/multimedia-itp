@@ -143,53 +143,63 @@ function Equipo() {
             {formatearFecha(turnoHoy.fecha)}
           </p>
 
-          {turnoHoy.dia === "Miércoles" ? (
-            <>
-              <p>
-                🎛 <b>Cabina</b>
-                <br />
-                {turnoHoy.cabina}
-              </p>
+       {(turnoHoy.dia === "Miércoles" ||
+  turnoHoy.dia === "Jueves" ||
+  turnoHoy.dia === "Sábado") ? (
 
-              <p>
-                <FaVideo /> <b>Transmisión</b>
-                <br />
-                {turnoHoy.transmision}
-              </p>
+  <>
+    <p>
+      🎛 <b>Cabina</b>
+      <br />
+      {turnoHoy.cabina}
+    </p>
 
-              <p>
-                <FaCamera /> <b>Fotos</b>
-                <br />
-                {turnoHoy.fotos}
-              </p>
-            </>
-          ) : (
-            <>
-              <p>
-                🎛 <b>Cabina Culto</b>
-                <br />
-                {turnoHoy.cabinaCulto}
-              </p>
+    {turnoHoy.transmision && (
+      <p>
+        <FaVideo /> <b>Transmisión</b>
+        <br />
+        {turnoHoy.transmision}
+      </p>
+    )}
 
-              <p>
-                🎛 <b>Cabina Devocional</b>
-                <br />
-                {turnoHoy.cabinaDevocional}
-              </p>
+    {turnoHoy.fotos && (
+      <p>
+        <FaCamera /> <b>Fotos</b>
+        <br />
+        {turnoHoy.fotos}
+      </p>
+    )}
+  </>
 
-              <p>
-                <FaVideo /> <b>Transmisión</b>
-                <br />
-                {turnoHoy.transmision}
-              </p>
+) : (
 
-              <p>
-                <FaCamera /> <b>Fotos</b>
-                <br />
-                {turnoHoy.fotos}
-              </p>
-            </>
-          )}
+  <>
+    <p>
+      🎛 <b>Cabina Culto</b>
+      <br />
+      {turnoHoy.cabinaCulto}
+    </p>
+
+    <p>
+      🎛 <b>Cabina Devocional</b>
+      <br />
+      {turnoHoy.cabinaDevocional}
+    </p>
+
+    <p>
+      <FaVideo /> <b>Transmisión</b>
+      <br />
+      {turnoHoy.transmision}
+    </p>
+
+    <p>
+      <FaCamera /> <b>Fotos</b>
+      <br />
+      {turnoHoy.fotos}
+    </p>
+  </>
+
+)}
         </div>
       )}
 

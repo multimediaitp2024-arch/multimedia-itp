@@ -21,44 +21,64 @@ function Inicio() {
   }, []);
 
   const cargarCulto = async () => {
-    const querySnapshot = await getDocs(collection(db, "Cultos"));
+  const querySnapshot = await getDocs(collection(db, "Cultos"));
 
-    const lista = [];
+  const lista = querySnapshot.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  }));
 
-    querySnapshot.forEach((doc) => {
-      lista.push(doc.data());
+  lista.sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+
+  let cultoHoy = lista.find((c) => {
+    const fecha = new Date(c.fecha + "T00:00:00");
+    fecha.setHours(0, 0, 0, 0);
+    return fecha.getTime() === hoy.getTime();
+  });
+
+  if (!cultoHoy) {
+    cultoHoy = lista.find((c) => {
+      const fecha = new Date(c.fecha + "T00:00:00");
+      fecha.setHours(0, 0, 0, 0);
+      return fecha > hoy;
     });
+  }
 
-    const hoy = new Date().toISOString().split("T")[0];
+  setCulto(cultoHoy || null);
+};
 
-    const proximos = lista
-      .filter((c) => c.fecha >= hoy)
-      .sort((a, b) => a.fecha.localeCompare(b.fecha));
+const cargarTurno = async () => {
+  const querySnapshot = await getDocs(collection(db, "Turnos"));
 
-    if (proximos.length > 0) {
-      setCulto(proximos[0]);
-    }
-  };
+  const lista = querySnapshot.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  }));
 
-  const cargarTurno = async () => {
-    const querySnapshot = await getDocs(collection(db, "Turnos"));
+  lista.sort((a, b) => a.fecha.localeCompare(b.fecha));
 
-    const lista = [];
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
 
-    querySnapshot.forEach((doc) => {
-      lista.push(doc.data());
+  let turnoHoy = lista.find((t) => {
+    const fecha = new Date(t.fecha + "T00:00:00");
+    fecha.setHours(0, 0, 0, 0);
+    return fecha.getTime() === hoy.getTime();
+  });
+
+  if (!turnoHoy) {
+    turnoHoy = lista.find((t) => {
+      const fecha = new Date(t.fecha + "T00:00:00");
+      fecha.setHours(0, 0, 0, 0);
+      return fecha > hoy;
     });
+  }
 
-    const hoy = new Date().toISOString().split("T")[0];
-
-    const proximos = lista
-      .filter((t) => t.fecha >= hoy)
-      .sort((a, b) => a.fecha.localeCompare(b.fecha));
-
-    if (proximos.length > 0) {
-      setTurno(proximos[0]);
-    }
-  };
+  setTurno(turnoHoy || null);
+};
 
   return (
     <div
