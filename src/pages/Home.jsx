@@ -145,7 +145,7 @@ export default function Home() {
             }}
           />
 
-          <h1
+         {/* <h1
             style={{
               margin: 0,
               fontSize: 38,
@@ -155,7 +155,7 @@ export default function Home() {
             Iglesia Tabernáculo
             <br />
             Pentecostal
-          </h1>
+          </h1>*/}
 
           <p
             style={{
@@ -164,7 +164,7 @@ export default function Home() {
               fontSize: 22,
             }}
           >
-            Ministerio Multimedia 2026
+            Ministerio Multimedia 2027
           </p>
         </div>
 
