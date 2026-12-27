@@ -105,7 +105,7 @@ console.log("FECHA DEL TURNO:", turnoHoy?.fecha);
       <div style={{ textAlign: "center" }}>
         <img src={logo} alt="ITP" width="120" />
 
-        <h1
+        {/*<h1
           style={{
             color: "#102A43",
             fontSize: "clamp(1.6rem,4vw,3rem)",
@@ -116,10 +116,10 @@ console.log("FECHA DEL TURNO:", turnoHoy?.fecha);
           Iglesia Tabernáculo
           <br />
           Pentecostal
-        </h1>
+        </h1>*/}
 
         <h2 style={{ color: "#0F766E" }}>
-          Ministerio de Multimedia 2026
+          Ministerio de Multimedia 2027
         </h2>
       </div>
 
